@@ -8,6 +8,7 @@
 
 [![Data For Science](https://img.shields.io/badge/Data_For_Science-Subscribe-blue)](https://data4sci.substack.com/)
 [![Data Science Briefing](https://img.shields.io/badge/Data_Science_Briefing-Subscribe-blue)](https://data4sci.com/newsletter)
+[![AI Engineering Cookbook](https://img.shields.io/badge/AI_Engineering_Cookbook-Coming_2027-orange)](https://www.data4sci.com/book/)
 
 ### Code and slides to accompany the two hour hands-on workshop by Data For Science at ODSC West.
 
@@ -92,6 +93,23 @@ uv run python run_evals.py --baseline configs/baseline.json --candidate configs/
 ```
 
 It runs both configs on the held out split and reports accuracy with bootstrap confidence intervals, the paired difference with a sign test, per subject and per rubric dimension deltas with a Holm correction, cost, latency, and the questions the candidate won and lost. It exits non-zero when the candidate is significantly worse. Drop `evals.yml` into `.github/workflows/` to block pull requests that touch `prompts/`, `configs/`, the regression split or the harness itself.
+
+## Go deeper: the AI Engineering Cookbook
+
+<a href="https://www.data4sci.com/book/"><img src="https://data4sci.com/assets/book/ai-engineering-cookbook-cover.jpg" alt="Cover of AI Engineering Cookbook by Bruno Gonçalves" width="200" align="right"></a>
+
+This workshop grew into a chapter of the [**AI Engineering Cookbook**](https://www.data4sci.com/book/) (Pearson, coming 2027): eighteen end-to-end recipes for building AI systems that hold up in production.
+
+Each chapter takes one real problem and builds a working solution in Python, with real data, code and an evaluation harness. The eight parts go from a single structured LLM call through RAG, pipelines, tool-using agents and multi-agent systems to self-hosting and fine-tuning. The book is framework-agnostic and everything runs on a laptop.
+
+Evaluation gets its own part. If you enjoyed these two hours, start there:
+
+- **Chapter 7: Eval Harness and Statistical Comparison**, the long form of this workshop
+- **Chapter 8: Hallucination Detector for RAG Outputs**
+
+[**Get notified at launch**](https://www.data4sci.com/book/). Pre-order links go out through the [Data Science Briefing](https://data4sci.com/newsletter) newsletter.
+
+<br clear="right">
 
 ## Author
 
