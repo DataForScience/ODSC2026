@@ -1,0 +1,39 @@
+{
+  "name": "rationale_rubric",
+  "version": "1.0.0",
+  "changelog": "Initial version. Four dimensions, anchors at 1, 3 and 5.",
+  "dimensions": {
+    "factual_correctness": {
+      "definition": "Are the facts, formulas and computations in the rationale true?",
+      "anchors": {
+        "1": "The central claim or computation is false.",
+        "3": "The main idea is right but a supporting fact or step is wrong.",
+        "5": "Every statement and computation is correct."
+      }
+    },
+    "logical_soundness": {
+      "definition": "Does the stated answer follow from the steps given?",
+      "anchors": {
+        "1": "The steps do not lead to the answer, or there are no steps, only an assertion.",
+        "3": "The argument mostly holds but skips or fumbles a step it depends on.",
+        "5": "Each step follows from the last and the conclusion follows from the steps."
+      }
+    },
+    "relevance": {
+      "definition": "Does the rationale address this question and these options?",
+      "anchors": {
+        "1": "Generic or off topic. It could be attached to a different question.",
+        "3": "On topic, with filler or material the answer does not need.",
+        "5": "Every sentence bears on choosing between the options."
+      }
+    },
+    "clarity": {
+      "definition": "Could a student who knows the subject follow it in one read?",
+      "anchors": {
+        "1": "Confusing, contradictory or cut off.",
+        "3": "Understandable with effort. Terms or steps are left undefined.",
+        "5": "Plain and well ordered. Nothing has to be read twice."
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "valid_rate": 0.99375,
+  "accuracy": 0.86875,
+  "latency_p95_s": 4.6158876,
+  "tokens_out_mean": 141.71875,
+  "judge_factual_correctness": 4.475,
+  "judge_logical_soundness": 4.45,
+  "judge_relevance": 4.875,
+  "judge_clarity": 4.7,
+  "model": "gpt-4.1-mini",
+  "prompt_version": "1.0.0",
+  "rubric_version": "1.0.0",
+  "judge_model": "claude-sonnet-5",
+  "n_regression": 160,
+  "n_calibration": 40
+}

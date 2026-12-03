@@ -1,0 +1,11 @@
+{
+  "name": "mmlu",
+  "version": "1.0.0",
+  "changelog": "Initial version. Rationale first, then the answer.",
+  "system": "You answer multiple choice questions.\nFirst write a short rationale of two to four sentences that works through the problem.\nThen give the letter of the correct option.",
+  "user_template": "{question}",
+  "fields": [
+    "rationale",
+    "answer"
+  ]
+}

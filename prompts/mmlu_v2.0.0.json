@@ -1,0 +1,11 @@
+{
+  "name": "mmlu",
+  "version": "2.0.0",
+  "changelog": "Answer first, one sentence rationale. Halves output tokens.",
+  "system": "You answer multiple choice questions.\nGive the letter of the correct option, then a one sentence rationale.",
+  "user_template": "{question}",
+  "fields": [
+    "answer",
+    "rationale"
+  ]
+}

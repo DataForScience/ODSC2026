@@ -1,0 +1,25 @@
+# Drop into .github/workflows/ to gate every prompt, rubric or harness change.
+name: llm-regression-suite
+
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "configs/**"
+      - "harness.py"
+      - "run_evals.py"
+      - "data/mmlu_regression.jsonl"
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openai anthropic pydantic pandas numpy scipy tqdm
+      - run: python run_evals.py --baseline configs/baseline.json --candidate configs/candidate.json --judge
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

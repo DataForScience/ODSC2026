@@ -1,0 +1,4 @@
+{
+  "prompt": "prompts/mmlu_v2.0.0.json",
+  "model": "gpt-4.1-mini"
+}
