@@ -18,6 +18,21 @@ Most teams ship LLM features the same way: tweak a prompt, eyeball a few outputs
 
 The system under test answers questions from [MMLU](https://arxiv.org/abs/2009.03300) (Hendrycks et al., 2021, MIT license) and writes a short rationale for each answer. One small dataset gives two signals: a deterministic ground truth (is the letter right?) and free text to grade (is the explanation sound?). We use four subjects (college mathematics, college physics, econometrics and formal logic) and 200 questions. The system under test is `gpt-4.1-mini` and the judge is `claude-sonnet-5`. The whole workshop costs a few dollars in API calls, and the cached runs in `output/runs/` let you follow every analysis without a key.
 
+## Go deeper: the AI Engineering Cookbook
+
+<a href="https://www.data4sci.com/book/"><img src="https://data4sci.com/assets/book/ai-engineering-cookbook-cover.jpg" alt="Cover of AI Engineering Cookbook by Bruno Gonçalves" width="200" align="right"></a>
+
+This workshop grew into a chapter of the [**AI Engineering Cookbook**](https://www.data4sci.com/book/) (Pearson, coming 2027): eighteen end-to-end recipes for building AI systems that hold up in production.
+
+Each chapter takes one real problem and builds a working solution in Python, with real data, code and an evaluation harness. The eight parts go from a single structured LLM call through RAG, pipelines, tool-using agents and multi-agent systems to self-hosting and fine-tuning. The book is framework-agnostic and everything runs on a laptop.
+
+Evaluation gets its own part. If you enjoyed these two hours, start there:
+
+- **Chapter 7: Eval Harness and Statistical Comparison**, the long form of this workshop
+- **Chapter 8: Hallucination Detector for RAG Outputs**
+
+[**Get notified at launch**](https://www.data4sci.com/book/). Pre-order links go out through the [Data Science Briefing](https://data4sci.com/newsletter) newsletter.
+
 ## Setup
 
 Install [uv](https://docs.astral.sh/uv/) if you don't have it yet:
@@ -93,21 +108,6 @@ uv run python run_evals.py --baseline configs/baseline.json --candidate configs/
 ```
 
 It runs both configs on the held out split and reports accuracy with bootstrap confidence intervals, the paired difference with a sign test, per subject and per rubric dimension deltas with a Holm correction, cost, latency, and the questions the candidate won and lost. It exits non-zero when the candidate is significantly worse. Drop `evals.yml` into `.github/workflows/` to block pull requests that touch `prompts/`, `configs/`, the regression split or the harness itself.
-
-## Go deeper: the AI Engineering Cookbook
-
-<a href="https://www.data4sci.com/book/"><img src="https://data4sci.com/assets/book/ai-engineering-cookbook-cover.jpg" alt="Cover of AI Engineering Cookbook by Bruno Gonçalves" width="200" align="right"></a>
-
-This workshop grew into a chapter of the [**AI Engineering Cookbook**](https://www.data4sci.com/book/) (Pearson, coming 2027): eighteen end-to-end recipes for building AI systems that hold up in production.
-
-Each chapter takes one real problem and builds a working solution in Python, with real data, code and an evaluation harness. The eight parts go from a single structured LLM call through RAG, pipelines, tool-using agents and multi-agent systems to self-hosting and fine-tuning. The book is framework-agnostic and everything runs on a laptop.
-
-Evaluation gets its own part. If you enjoyed these two hours, start there:
-
-- **Chapter 7: Eval Harness and Statistical Comparison**, the long form of this workshop
-- **Chapter 8: Hallucination Detector for RAG Outputs**
-
-[**Get notified at launch**](https://www.data4sci.com/book/). Pre-order links go out through the [Data Science Briefing](https://data4sci.com/newsletter) newsletter.
 
 <br clear="right">
 
